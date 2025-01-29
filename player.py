@@ -9,8 +9,8 @@ class Player(CircleShape):
         self.rotation = 0
         
     def traingle(self):
-        forward = pygame.Vector2(0,1).rotate(self.rotation)
-        right = pygame.Vector2(0 ,1).rotate(self.rotation+90)*self.radius / 1.5
+        forward = pygame.Vector2(0,-1).rotate(self.rotation)
+        right = pygame.Vector2(0,1).rotate(self.rotation+90)*self.radius / 1.5
         a = self.position + forward*self.radius 
         b = self.position - forward * self.radius - right
         c = self.position - forward * self.radius + right
@@ -26,9 +26,9 @@ class Player(CircleShape):
         if keys[pygame.K_a]:
             self.rotation -=self.rotate(dt)
         if keys[pygame.K_w]:
-            self.position += self.move(dt)
-        if keys[pygame.K_s]:
             self.position -= self.move(dt)
+        if keys[pygame.K_s]:
+            self.position += self.move(dt)
 
     def move(self,dt):
         return pygame.Vector2(0,1).rotate(self.rotation) *PLAYER_SPEED*dt
