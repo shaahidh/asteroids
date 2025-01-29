@@ -21,6 +21,7 @@ def main():
         # fps_counter(clock,font,screen)  
         player.draw(screen)
         player.update(dt)
+        #player.move(dt)
         pygame.display.flip()
 
 #function to display the fps
