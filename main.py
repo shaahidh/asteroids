@@ -7,8 +7,14 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
     font = pygame.font.SysFont("Arial",18,bold=True)
     clock = pygame.time.Clock()
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable,drawable)
+
     player = Player(x=SCREEN_WIDTH/2,y=SCREEN_HEIGHT/2)
     dt = 0
+    
 
     #starting game loop 
     while True:
@@ -18,10 +24,13 @@ def main():
         #clock.tick(60)
         dt = clock.tick(60)/1000
         pygame.Surface.fill(screen,(0,0,0))
+        for functions in updatable:
+             functions.update(dt)
+        for functions in drawable:
+            functions.draw(screen)
         # fps_counter(clock,font,screen)  
-        player.draw(screen)
-        player.update(dt)
-        #player.move(dt)
+        #player.draw(screen)
+        #player.update(dt)
         pygame.display.flip()
 
 #function to display the fps
