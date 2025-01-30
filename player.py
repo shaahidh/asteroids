@@ -34,6 +34,6 @@ class Player(CircleShape):
         return pygame.Vector2(0,1).rotate(self.rotation) *PLAYER_SPEED*dt
              
     def draw(self,screen):
-        pygame.draw.polygon(screen,'white',self.traingle(),2)
+        return pygame.draw.polygon(screen,'white',self.traingle(),2)
 
     
